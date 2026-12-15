@@ -1,6 +1,6 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 
-const db = new Database('./database.sqlite');
+const db = new DatabaseSync('./database.sqlite');
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (

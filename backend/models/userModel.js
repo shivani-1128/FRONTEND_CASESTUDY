@@ -11,5 +11,5 @@ export const createUser = (fullName, email, passwordHash) => {
     .prepare('INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)')
     .run(fullName, email, passwordHash);
 
-  return { id: result.lastInsertRowid, fullName, email };
+  return { id: Number(result.lastInsertRowid), fullName, email };
 };
