@@ -17,8 +17,8 @@ export default function Register() {
       setError('All fields are required.');
       return;
     }
-    if (!/\S+@\S+\.\S+/.test(email)) {
-      setError('Please enter a valid email address.');
+    if (!/^[^\s@]+@(example\.com|gmail\.com)$/i.test(email.trim())) {
+      setError('Email must end with @example.com or @gmail.com.');
       return;
     }
     if (password.length < 6) {
