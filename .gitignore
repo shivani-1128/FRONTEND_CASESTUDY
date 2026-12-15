@@ -1,5 +1,5 @@
-node_modules
-dist
+node_modules/
+dist/
+.vite/
+*.sqlite
 .DS_Store
-backend/node_modules
-backend/*.sqlite

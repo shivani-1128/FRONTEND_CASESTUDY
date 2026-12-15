@@ -2,11 +2,21 @@
 
 A minimal React.js + Express + SQLite MVC application demonstrating registration, login, logout, routing, form validation, Axios API integration, and Git workflow basics.
 
-## Architecture (MVC)
-- **View (`src/`)** — React frontend using Axios (`src/api.js`) to call auth endpoints and JSONPlaceholder.
-- **Routes (`backend/routes/authRoutes.js`)** — Maps `POST /api/auth/register`, `POST /api/auth/login`, and `POST /api/auth/logout`.
-- **Controller (`backend/controllers/authController.js`)** — Validates input, hashes/verifies passwords with `bcryptjs`, and manages `HttpOnly` JWT cookies.
-- **Model (`backend/models/userModel.js`)** — Runs SQLite queries on the `users` table (`backend/config/db.js`).
+## Folder Structure (MVC)
+```text
+frontend-case-study/
+├── frontend/                     # View (React + Vite + Axios)
+│   └── src/
+│       ├── api.js
+│       ├── components/Navbar.jsx
+│       └── pages/ (Register, Login, UserDetails, Welcome, ThankYou)
+└── backend/                      # Express + SQLite API
+    ├── server.js
+    ├── config/db.js
+    ├── models/userModel.js       # Model
+    ├── controllers/authController.js # Controller
+    └── routes/authRoutes.js      # Routes
+```
 
 ## Flow
 1. **Register Page (`/register`)** — Validates Full Name, Email, Password, and Confirm Password, calls `POST /api/auth/register`, and routes to Login.
@@ -27,6 +37,7 @@ npm start
 
 **Terminal 2 — Frontend (React + Vite on port 5173):**
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -35,10 +46,10 @@ npm run dev
 ```bash
 git status
 git branch
-git checkout -b feature/mvc-backend
+git checkout -b feature/mvc-structure
 git add .
-git commit -m "Add Express + SQLite MVC auth backend"
-git push -u origin feature/mvc-backend
+git commit -m "Organize frontend and backend into separate folders"
+git push -u origin feature/mvc-structure
 git checkout main
 git pull origin main
 ```
