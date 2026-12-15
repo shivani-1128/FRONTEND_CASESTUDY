@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../api';
 import Navbar from '../components/Navbar';
 
 export default function UserDetails({ user, onLogout }) {
@@ -11,6 +12,25 @@ export default function UserDetails({ user, onLogout }) {
   const [city, setCity] = useState('');
   const [hobbies, setHobbies] = useState('');
   const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState('');
+
+  useEffect(() => {
+    api
+      .get('/user-details')
+      .then((res) => {
+        const d = res.data?.details;
+        if (d) {
+          setAge(String(d.age));
+          setPhone(d.phone);
+          setGender(d.gender);
+          setCity(d.city);
+          setHobbies(d.hobbies);
+        }
+      })
+      .catch(() => {
+        // Ignore if not yet saved
+      });
+  }, []);
 
   const validate = () => {
     const newErrors = {};
@@ -32,15 +52,30 @@ export default function UserDetails({ user, onLogout }) {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setErrors({});
-    navigate('/welcome');
+
+    try {
+      await api.post('/user-details', {
+        age: Number(age),
+        phone,
+        gender,
+        city: city.trim(),
+        hobbies: hobbies.trim(),
+      });
+      setErrors({});
+      setApiError('');
+      navigate('/welcome');
+    } catch (err) {
+      setApiError(
+        err.response?.data?.message || 'Failed to save details. Is the backend running?'
+      );
+    }
   };
 
   return (
@@ -108,6 +143,7 @@ export default function UserDetails({ user, onLogout }) {
               {errors.hobbies && <p className="error">{errors.hobbies}</p>}
             </label>
 
+            {apiError && <p className="error">{apiError}</p>}
             <button type="submit" className="btn-primary full-width">
               Submit &amp; Continue
             </button>

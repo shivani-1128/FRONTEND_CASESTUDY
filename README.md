@@ -12,16 +12,17 @@ frontend-case-study/
 │       └── pages/ (Register, Login, UserDetails, Welcome, ThankYou)
 └── backend/                      # Express + SQLite API
     ├── server.js
-    ├── config/db.js
-    ├── models/userModel.js       # Model
-    ├── controllers/authController.js # Controller
-    └── routes/authRoutes.js      # Routes
+    ├── config/db.js              # Creates `users` and `user_details` tables
+    ├── middleware/authMiddleware.js
+    ├── models/ (userModel.js, userDetailsModel.js)
+    ├── controllers/ (authController.js, userDetailsController.js)
+    └── routes/ (authRoutes.js, userDetailsRoutes.js)
 ```
 
 ## Flow
-1. **Register Page (`/register`)** — Validates Full Name, Email, Password, and Confirm Password, calls `POST /api/auth/register`, and routes to Login.
-2. **Login Page (`/`)** — Calls `POST /api/auth/login` to verify credentials against SQLite and routes to User Details.
-3. **User Details Page (`/user-details`)** — Includes the `USER PORTFOLIO` navbar with user menu, validates Age (> 18), Phone Number (10 digits), Gender, City, and Hobbies, and routes to Welcome.
+1. **Register Page (`/register`)** — Validates Full Name, Email (`@example.com` or `@gmail.com`), Password, and Confirm Password, calls `POST /api/auth/register`, and routes to Login.
+2. **Login Page (`/`)** — Calls `POST /api/auth/login` to verify credentials against SQLite (`users` table) and routes to User Details.
+3. **User Details Page (`/user-details`)** — Includes the `USER PORTFOLIO` navbar with user menu, validates Age (> 18), Phone Number (10 digits), Gender, City, and Hobbies, saves them to SQLite (`user_details` table via `POST /api/user-details`), and routes to Welcome.
 4. **Welcome Page (`/welcome`)** — Fetches sample user records from `https://jsonplaceholder.typicode.com/users` using Axios and renders them in a table (ID, Name, Username, Email, Phone, City). Clicking **Continue to Thank You** routes to Thank You.
 5. **Thank You Page (`/thank-you`)** — Displays a personalized confirmation message with **User Details** and **Logout Application** (`POST /api/auth/logout`) buttons.
 
