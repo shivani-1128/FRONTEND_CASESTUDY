@@ -9,6 +9,7 @@ export default function UserDetails({ user, onLogout }) {
   const [phone, setPhone] = useState('');
   const [gender, setGender] = useState('');
   const [city, setCity] = useState('');
+  const [hobbies, setHobbies] = useState('');
   const [errors, setErrors] = useState({});
 
   const validate = () => {
@@ -24,6 +25,9 @@ export default function UserDetails({ user, onLogout }) {
     }
     if (!city.trim() || /\d/.test(city)) {
       newErrors.city = 'City is required and cannot contain numbers.';
+    }
+    if (!hobbies.trim()) {
+      newErrors.hobbies = 'Please enter your hobbies.';
     }
     return newErrors;
   };
@@ -83,7 +87,7 @@ export default function UserDetails({ user, onLogout }) {
             </label>
 
             <label>
-              City (no numbers)
+              City
               <input
                 type="text"
                 value={city}
@@ -91,6 +95,17 @@ export default function UserDetails({ user, onLogout }) {
                 placeholder="Enter city"
               />
               {errors.city && <p className="error">{errors.city}</p>}
+            </label>
+
+            <label>
+              Hobbies
+              <input
+                type="text"
+                value={hobbies}
+                onChange={(e) => setHobbies(e.target.value)}
+                placeholder="e.g., Reading, Music, Traveling"
+              />
+              {errors.hobbies && <p className="error">{errors.hobbies}</p>}
             </label>
 
             <button type="submit" className="btn-primary full-width">

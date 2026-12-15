@@ -1,10 +1,16 @@
 import { useNavigate } from 'react-router-dom';
+import api from '../api';
 import Navbar from '../components/Navbar';
 
 export default function ThankYou({ user, onLogout }) {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await api.post('/auth/logout');
+    } catch {
+      // Clear local session even if backend is unreachable
+    }
     onLogout();
     navigate('/');
   };

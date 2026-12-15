@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import api from '../api';
 
 export default function Register() {
   const [fullName, setFullName] = useState('');
@@ -9,7 +10,7 @@ export default function Register() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!fullName.trim() || !email.trim() || !password || !confirmPassword) {
@@ -29,21 +30,17 @@ export default function Register() {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    if (users.some((u) => u.email.toLowerCase() === email.trim().toLowerCase())) {
-      setError('An account with this email already exists.');
-      return;
+    try {
+      await api.post('/auth/register', {
+        fullName: fullName.trim(),
+        email: email.trim(),
+        password,
+      });
+      setError('');
+      navigate('/', { state: { message: 'Registration successful! Please login.' } });
+    } catch (err) {
+      setError(err.response?.data?.message || 'Registration failed. Is the backend running?');
     }
-
-    users.push({
-      fullName: fullName.trim(),
-      email: email.trim(),
-      password,
-    });
-    localStorage.setItem('registeredUsers', JSON.stringify(users));
-
-    setError('');
-    navigate('/', { state: { message: 'Registration successful! Please login.' } });
   };
 
   return (

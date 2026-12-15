@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import api from '../api';
 
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState('');
@@ -10,7 +11,7 @@ export default function Login({ onLogin }) {
 
   const successMessage = location.state?.message;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!email.trim() || !password) {
@@ -22,21 +23,17 @@ export default function Login({ onLogin }) {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    const matchedUser = users.find(
-      (u) =>
-        u.email.toLowerCase() === email.trim().toLowerCase() &&
-        u.password === password
-    );
-
-    if (!matchedUser) {
-      setError('Invalid email or password. Please register first.');
-      return;
+    try {
+      const res = await api.post('/auth/login', {
+        email: email.trim(),
+        password,
+      });
+      setError('');
+      onLogin(res.data.user);
+      navigate('/user-details');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Login failed. Is the backend running?');
     }
-
-    setError('');
-    onLogin({ fullName: matchedUser.fullName, email: matchedUser.email });
-    navigate('/user-details');
   };
 
   return (

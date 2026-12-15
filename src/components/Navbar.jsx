@@ -1,18 +1,24 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../api';
 
 export default function Navbar({ user, onLogout }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await api.post('/auth/logout');
+    } catch {
+      // Clear local session even if backend is unreachable
+    }
     onLogout();
     navigate('/');
   };
 
   return (
     <header className="navbar">
-      <span className="brand">CASESTUDY</span>
+      <span className="brand">USER PORTFOLIO</span>
       <div className="user-menu">
         <button
           type="button"
